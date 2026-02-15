@@ -1,13 +1,15 @@
+
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
 */
 
-
 /**
  * DetectType defines the detection modes available in the application.
  */
 export type DetectType = '2D bounding boxes' | 'Segmentation masks' | 'Points';
+
+export type Provider = 'google' | 'openai' | 'openrouter';
 
 /**
  * LogEntry represents a record of a vision model interaction.
@@ -21,6 +23,9 @@ export interface LogEntry {
   type: string;
   result: unknown; 
   requestData: unknown; 
+  provider: Provider;
+  model: string;
+  performance?: 'success' | 'partial' | 'failure';
 }
 
 /**
